@@ -1,0 +1,24 @@
+name: BRAINIAC Wallet Security Address
+description: Check a wallet address for malicious-activity indicators via BRAINIAC API.
+author: BRAINIAC team
+branding:
+  icon: shield
+  color: purple
+inputs:
+  api-key:
+    description: BRAINIAC API key (Free/Pro). Required for account quota; server enforces limits.
+    required: false
+  api-base:
+    description: BRAINIAC API origin.
+    required: false
+    default: https://www.brainiac.software
+  wallet-address:
+    description: EVM wallet address (0x…).
+    required: true
+  fail-on-risk:
+    description: If true, fail the job when the API reports risk/malicious indicators.
+    required: false
+    default: "true"
+runs:
+  using: node20
+  main: dist/index.js
